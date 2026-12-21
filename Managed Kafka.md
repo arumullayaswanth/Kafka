@@ -29,7 +29,7 @@
 | Infrastructure        | Your team                         | Cloud provider                     |
 | Broker Management     | Your team                         | Cloud provider                     |
 | Cluster Configuration | Your team                         | Shared responsibility              |
-| Scaling               | Your team                         | Provider-supported                 |
+| Scaling               | Your team [	Manual. You must add brokers, rebalance partitions, and resize disks. ]                        | Provider-supported                 |
 | Monitoring            | Your team                         | Shared responsibility              |
 | Upgrades & Patching   | Your team                         | Cloud provider                     |
 | Security              | Your team                         | Shared responsibility              |
@@ -51,6 +51,20 @@
 ## Now imagine Kafka infrastructure has a broker failure.
 - **Self-Hosted:** Your DevOps team handles broker recovery, infrastructure health and cluster maintenance.
 - **Managed:** The provider handles supported infrastructure-level broker recovery, while your team monitors application connectivity, consumer lag and message processing.
+
+
+## Side-by-Side Comparison
+
+| **Feature** | **Apache Kafka (Self-Managed)** | **Amazon MSK (Managed)** |
+|---|---|---|
+| **Operational Effort** | **High.** You manage infrastructure, OS patching, and cluster health. | **Low.** AWS manages broker infrastructure, maintenance, and supported node recovery. |
+| **Hosting Environment** | On-premises, bare metal, or virtual machines (EC2, GCP, Azure). | Deployed natively within your **AWS VPC**. |
+| **Scalability** | **Manual.** You add brokers, rebalance partitions, and resize storage. | **Semi-automated / Automated.** Scaling options depend on Provisioned or Serverless deployment. |
+| **Pricing Model** | Custom. You pay for underlying hardware/VMs, storage, and networking. | Pay-as-you-go based on service type, broker capacity, storage, and data transfer. |
+| **AWS Ecosystem Integration** | Requires custom configuration and client-side setup. | **Native AWS integration.** Supports IAM authentication and CloudWatch monitoring, with integrations such as AWS Glue. |
+| **Version Control** | More control. You can choose supported Kafka versions and apply custom configurations or patches. | Limited to Kafka versions supported by AWS. |
+
+
 
 
 
